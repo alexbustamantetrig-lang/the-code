@@ -564,12 +564,18 @@ input[type="range"] { flex: 1; accent-color: var(--field-ink); height: 44px; }
 .hours .closed dt, .hours .closed dd { color: var(--field-muted); }
 .hours .today dt, .hours .today dd { color: var(--field-ink); font-weight: 600; }
 .hours .today dt::after { content: " · hoy"; font-weight: 400; font-size: var(--step-small); }
-.visit__map { grid-column: 1 / -1; margin-top: 72px; aspect-ratio: 21 / 8; background: #d9d6d1; }
-.visit__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+.visit__map { grid-column: 1 / -1; margin-top: 72px; min-height: 260px; padding: clamp(24px, 4vw, 48px); background: #d9d6d1; color: var(--field-ink, #111); text-decoration: none;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 16px 24px; align-items: end; transition: background-color 300ms ease; }
+.visit__map:hover { background: #cfcbc4; }
+.visit__map-k { grid-column: 1 / -1; align-self: start; font-size: var(--step-small); opacity: .7; }
+.visit__map-a { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.visit__map-go { font-weight: 500; white-space: nowrap; }
+.visit__map .arrow { display: inline-block; transition: transform 300ms ease; }
+.visit__map:hover .arrow { transform: translateX(4px); }
 @media (max-width: 860px) {
   .visit { grid-template-columns: 1fr; gap: 48px; }
   .visit__head, .visit__hours, .visit__map { grid-column: auto; }
-  .visit__map { aspect-ratio: 4 / 5; margin-top: 0; }
+  .visit__map { margin-top: 0; grid-template-columns: 1fr; min-height: 220px; }
   .hours { font-size: 1.25rem; gap: 6px 16px; }
 }
 
