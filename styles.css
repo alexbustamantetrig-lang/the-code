@@ -269,7 +269,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; }
 .about__pic { grid-column: 1 / span 6; }
-.about__pic .ph { aspect-ratio: 1; }
+.about__pic .ph { aspect-ratio: 4 / 5; }
+.about__pic .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .about__pic figcaption { font-size: var(--step-small); padding-top: 12px; }
 .about__text { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px; }
 .about__text p { max-width: 46ch; }
